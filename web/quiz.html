@@ -149,10 +149,13 @@
 </main>
 
 <script>
+
 const quizForm = document.getElementById("quizForm");
 const submitBtn = document.getElementById("submitBtn");
 const timerElement = document.getElementById("timer");
 const timerBox = document.getElementById("timerBox");
+
+const API_URL = "https://quizbackend-xxw3.onrender.com";
 
 const answers = {
     q1: "b",
@@ -221,14 +224,13 @@ quizForm.addEventListener("submit", async function(event) {
 
     if (quizSubmitted) return;
 
-    // Manual submit: browser validates required answers.
-    // Timer submit: unanswered questions are allowed.
     if (timeLeft > 0 && !quizForm.reportValidity()) {
         return;
     }
 
     quizSubmitted = true;
     clearInterval(timerInterval);
+
     submitBtn.disabled = true;
     submitBtn.textContent = "Quiz Submitted";
 
@@ -249,15 +251,20 @@ quizForm.addEventListener("submit", async function(event) {
         if (isCorrect) correct++;
 
         const item = document.createElement("div");
+
         item.className = "answer-item " +
             (isCorrect ? "correct-answer" : "wrong-answer");
 
         const status = document.createElement("strong");
+
         status.textContent = question.toUpperCase() +
-            (isCorrect ? ": Correct Answer ✓" : ": Wrong / Unanswered ✗");
+            (isCorrect
+                ? ": Correct Answer ✓"
+                : ": Wrong / Unanswered ✗");
 
         const answer = document.createElement("p");
-        answer.textContent = "Correct answer: " + correctText[question];
+        answer.textContent =
+            "Correct answer: " + correctText[question];
 
         item.appendChild(status);
         item.appendChild(answer);
@@ -288,50 +295,52 @@ quizForm.addEventListener("submit", async function(event) {
         input.disabled = true;
     });
 
-    submitBtn.disabled = true;
-
     const saveStatus = document.getElementById("saveStatus");
     const email = localStorage.getItem("studentEmail");
 
     if (!email) {
         saveStatus.textContent =
-            "Score calculated, but email not found. Please log in again.";
+            "Please login again. Student email not found.";
         return;
     }
 
     saveStatus.textContent = "Saving result...";
 
     try {
-        const response = await fetch(
-            "http://localhost:8080/api/results",
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    email: email,
-                    totalQuestions: total,
-                    score: correct,
-                    percentage: percentage
-                })
-            }
-        );
+        const response = await fetch(API_URL + "/api/results", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                email: email,
+                total_questions: total,
+                score: correct,
+                percentage: percentage
+            })
+        });
+
+        const result = await response.json();
 
         if (!response.ok) {
-            throw new Error("Score save failed: " + response.status);
+            throw new Error(
+                result.message || "Error: " + response.status
+            );
         }
 
-        saveStatus.textContent = "Result saved successfully!";
+        saveStatus.textContent =
+            "Result saved successfully!";
 
     } catch (error) {
-        console.error(error);
+        console.error("Result Save Error:", error);
+
         saveStatus.textContent =
-            "Result could not be saved. Check that backend and MySQL are running.";
+            "Result could not be saved: " + error.message;
     }
 });
 
 startTimer();
+
 </script>
 
 </body>
