@@ -312,7 +312,9 @@ footer {
     © 2026 Online Quiz System | Learn • Practise • Improve
 </footer>
 
+
 <script>
+const API_URL = "https://quizbackend-xxw3.onrender.com";
 const email = localStorage.getItem("studentEmail");
 
 document.getElementById("studentEmail").textContent =
@@ -324,7 +326,8 @@ async function loadResults() {
 
     if (!email) {
         message.textContent = "Please log in to view your dashboard.";
-        tbody.innerHTML = '<tr><td colspan="4">Please log in first.</td></tr>';
+        tbody.innerHTML =
+            '<tr><td colspan="4">Please log in first.</td></tr>';
         return;
     }
 
@@ -333,12 +336,11 @@ async function loadResults() {
 
     try {
         const response = await fetch(
-            "http://localhost:8080/api/results/" +
-            encodeURIComponent(email)
+            API_URL + "/api/results/" + encodeURIComponent(email)
         );
 
         if (!response.ok) {
-            throw new Error("Could not load results");
+            throw new Error("Could not load results: " + response.status);
         }
 
         const results = await response.json();
@@ -348,9 +350,11 @@ async function loadResults() {
         if (results.length === 0) {
             document.getElementById("latestScore").textContent = "--";
             document.getElementById("latestPercentage").textContent = "--";
+
             tbody.innerHTML =
                 '<tr><td colspan="4">No quiz results yet. Take your first quiz!</td></tr>';
-            message.textContent = "No results found. Start a quiz to see your progress.";
+
+            message.textContent = "No results found. Start a quiz!";
             return;
         }
 
@@ -360,7 +364,9 @@ async function loadResults() {
             latest.score ?? "--";
 
         document.getElementById("latestPercentage").textContent =
-            latest.percentage != null ? latest.percentage + "%" : "--";
+            latest.percentage != null
+                ? latest.percentage + "%"
+                : "--";
 
         results.forEach((item, index) => {
             const row = document.createElement("tr");
@@ -368,7 +374,7 @@ async function loadResults() {
             [
                 index + 1,
                 item.score ?? "--",
-                item.totalQuestions ?? "--",
+                item.total_questions ?? "--",
                 item.percentage != null ? item.percentage + "%" : "--"
             ].forEach(value => {
                 const cell = document.createElement("td");
@@ -382,8 +388,11 @@ async function loadResults() {
         message.textContent = "Your quiz results loaded successfully.";
 
     } catch (error) {
+        console.error("Results Error:", error);
+
         message.textContent =
-            "Results load nahi zale. Backend running aahe ka ani API URL check kara.";
+            "Results load nahi zale. Please check backend connection.";
+
         tbody.innerHTML =
             '<tr><td colspan="4">Could not load results.</td></tr>';
     }
@@ -396,6 +405,7 @@ function logout() {
 
 loadResults();
 </script>
+
 
 </body>
 </html>
