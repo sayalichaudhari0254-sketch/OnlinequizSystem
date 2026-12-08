@@ -172,7 +172,7 @@
 
             try {
                 const response = await fetch(
-                    "http://localhost:8080/api/admin/results"
+                    "https://quizbackend-xxw3.onrender.com/api/admin/results"
                 );
 
                 if (!response.ok) {
@@ -271,7 +271,7 @@
             }
         }
           
-const questionAPI = "http://localhost:8080/api/admin/questions";
+const questionAPI = "https://quizbackend-xxw3.onrender.com/api/admin/questions";
 
 async function loadQuestions() {
     const tbody = document.getElementById("questions");
