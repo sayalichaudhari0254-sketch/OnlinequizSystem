@@ -1,73 +1,319 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Registration</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Student Registration | Online Quiz System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #16002e, #2b0757, #3b0a70);
+    color: #fff;
+}
+        header {
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 {
+            font-size: 25px;
+        }
+
+        nav {
+            display: flex;
+            gap: 22px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffe082;
+        }
+
+        .container {
+            min-height: 80vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 18px;
+        }
+
+        .register-card {
+            width: 100%;
+            max-width: 430px;
+            padding: 38px 32px;
+            background: rgba(255, 255, 255, 0.96);
+            color: #252547;
+            border-radius: 22px;
+            box-shadow: 0 20px 50px rgba(20, 15, 70, 0.25);
+            animation: appear 0.6s ease;
+        }
+
+        .icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 15px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #eeeaff;
+            font-size: 32px;
+        }
+
+        .register-card h2 {
+            text-align: center;
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #77758b;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        .field {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #deddec;
+            border-radius: 11px;
+            background: #fafaff;
+            font-size: 15px;
+            outline: none;
+            transition: 0.25s;
+        }
+
+        input:focus {
+            border-color: #7665df;
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(118, 101, 223, 0.12);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 6px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.35);
+        }
+
+        .btn:disabled {
+            opacity: 0.7;
+            cursor: wait;
+        }
+
+        #message {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 14px;
+            color: #77758b;
+        }
+
+        .login-link a {
+            color: #6957d5;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            padding: 18px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .register-card {
+                padding: 30px 22px;
+            }
+
+            header h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
     <header>
-        <h1>Online Quiz System</h1>
+        <h1>🎓 Online Quiz System</h1>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="login.html">Login</a>
+        </nav>
     </header>
 
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="login.html">Login</a>
-    </nav>
+    <main class="container">
+        <section class="register-card">
 
-    <main>
-        <h2>Student Registration</h2>
+            <div class="icon">👨‍🎓</div>
 
-        <form id="registerForm">
-            <p>
-                <input type="text" name="name"
-                       placeholder="Enter Full Name" required>
+            <h2>Create Account</h2>
+            <p class="subtitle">
+                Register now and start your quiz journey!
             </p>
 
-            <p>
-                <input type="email" name="email"
-                       placeholder="Enter Email" required>
+            <form id="registerForm">
+                <div class="field">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name"
+                           placeholder="Enter your full name" required>
+                </div>
+
+                <div class="field">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email"
+                           placeholder="Enter your email" required>
+                </div>
+
+                <div class="field">
+                    <label for="password">Create Password</label>
+                    <input type="password" id="password" name="password"
+                           placeholder="Minimum 6 characters"
+                           minlength="6" required>
+                </div>
+
+                <button type="submit" class="btn" id="registerBtn">
+                    Create Account →
+                </button>
+            </form>
+
+            <p id="message" role="status" aria-live="polite"></p>
+
+            <p class="login-link">
+                Already have an account?
+                <a href="login.html">Login here</a>
             </p>
 
-            <p>
-                <input type="password" name="password"
-                       placeholder="Create Password"
-                       required minlength="6">
-            </p>
-
-            <button type="submit" class="btn">Register</button>
-        </form>
-
-        <p id="message"></p>
-
-        <p>Already registered? <a href="login.html">Login here</a></p>
+        </section>
     </main>
 
+    <footer>
+        © 2026 Online Quiz System | Learn • Practice • Succeed
+    </footer>
+
     <script>
-        document.getElementById("registerForm").addEventListener("submit", async function(event) {
+        const form = document.getElementById("registerForm");
+        const message = document.getElementById("message");
+        const button = document.getElementById("registerBtn");
+
+        form.addEventListener("submit", async function(event) {
             event.preventDefault();
 
-            const form = new FormData(this);
-            const params = new URLSearchParams(form);
+            const params = new URLSearchParams(new FormData(form));
+
+            button.disabled = true;
+            button.textContent = "Registering...";
+            message.textContent = "";
 
             try {
-                const response = await fetch("http://localhost:8080/api/register", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/x-www-form-urlencoded"
-                    },
-                    body: params.toString()
-                });
+                const response = await fetch(
+                    "https://quizbackend-xxw3.onrender.com/api/register",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type":
+                                "application/x-www-form-urlencoded"
+                        },
+                        body: params.toString()
+                    }
+                );
 
                 const data = await response.json();
-                document.getElementById("message").textContent =
-                    data.message || "Registration completed.";
+
+                if (!response.ok) {
+                    throw new Error(
+                        data.message || "Registration failed."
+                    );
+                }
+
+                message.style.color = "#16834a";
+                message.textContent =
+                    data.message || "Registration successful!";
+
+                form.reset();
 
             } catch (error) {
-                document.getElementById("message").textContent =
-                    "Backend connection failed. Check backend and CORS.";
+                console.error("Registration error:", error);
+                message.style.color = "#d93650";
+                message.textContent =
+                    error.message === "Failed to fetch"
+                    ? "Backend connection failed. Check if backend is running."
+                    : error.message;
+            } finally {
+                button.disabled = false;
+                button.textContent = "Create Account →";
             }
         });
     </script>

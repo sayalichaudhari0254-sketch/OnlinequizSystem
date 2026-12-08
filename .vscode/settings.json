@@ -1,0 +1,9 @@
+{
+    "java.project.sourcePaths": [
+        "src"
+    ],
+    "java.project.referencedLibraries": [
+        "lib\\mysql-connector-j-26.7.0.jar",
+        "c:\\Users\\sayal\\OneDrive\\Desktop\\OnlineQuizSystem\\lib\\mysql-connector-j-26.7.0.jar"
+    ]
+}

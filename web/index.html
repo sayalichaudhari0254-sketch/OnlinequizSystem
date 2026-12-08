@@ -1,32 +1,135 @@
-<!DOCTYPE html><html lang="en">
+
+<!DOCTYPE html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Online Quiz System</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Welcome | Online Quiz System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: white;
+            text-align: center;
+            background: linear-gradient(
+                135deg, #10001f, #250447, #3b0a70
+            );
+        }
+
+        .welcome-card {
+            max-width: 750px;
+            padding: 55px 35px;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 25px;
+            background: rgba(255,255,255,0.06);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: fadeIn 1s ease;
+        }
+
+        .icon {
+            font-size: 55px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: clamp(30px, 5vw, 48px);
+            margin-bottom: 20px;
+        }
+
+        h1 span {
+            color: #d6b7ff;
+        }
+
+        .message {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            color: #e5d9f5;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .quote {
+            font-size: 15px;
+            font-style: italic;
+            color: #cbb1ed;
+            margin-bottom: 32px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 30px;
+            background: #d6b7ff;
+            color: #21043e;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(214,183,255,0.25);
+        }
+
+        footer {
+            margin-top: 35px;
+            color: #bda8d5;
+            font-size: 13px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .welcome-card {
+                padding: 40px 22px;
+            }
+
+            .message {
+                font-size: 16px;
+            }
+        }
+    </style>
 </head>
-<body><header>
-    <h2>Online Quiz System</h2>
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="login.html">Login</a>
-        <a href="register.html">Register</a>
-    </nav>
-</header>
 
-<main class="container">
-    <h1>Welcome to Online Quiz System!</h1>
-    <p>Test your knowledge and improve your skills.</p>
+<body>
+    <main class="welcome-card">
+        <div class="icon">🎓</div>
 
-    <div class="buttons">
-        <a href="login.html" class="btn">Login</a>
-        <a href="register.html" class="btn">Register Now</a>
-    </div>
-</main>
+        <h1>Welcome to <span>Online Quiz System</span></h1>
 
-<footer>
-    <p>© 2026 Online Quiz System</p>
-</footer>
+    
 
+        <p class="quote">
+            “Knowledge grows when curiosity never stops.”
+        </p>
+
+        <a href="register.html" class="btn">Get Started →</a>
+
+        <footer>
+            Learn • Practice • Improve • Succeed
+        </footer>
+    </main>
 </body>
 </html>

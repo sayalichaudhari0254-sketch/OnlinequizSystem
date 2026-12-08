@@ -5,80 +5,276 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Login</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
 
-<header>
-    <h2>Online Quiz System</h2>
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="register.html">Register</a>
-    </nav>
-</header>
-
-<main class="container">
-    <h1>Student Login</h1>
-
-    <form id="loginForm">
-        <p>
-            <input type="email" id="email"
-                   placeholder="Enter Email" required>
-        </p>
-
-        <p>
-            <input type="password" id="password"
-                   placeholder="Enter Password" required>
-        </p>
-
-        <button type="submit" class="btn">Login</button>
-    </form>
-
-    <p id="message" role="status"></p>
-
-    <p>Don't have an account?
-        <a href="register.html">Register Here</a>
-    </p>
-</main>
-
-<script>
-document.getElementById("loginForm").addEventListener("submit", async function(event) {
-    event.preventDefault();
-
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
-    const message = document.getElementById("message");
-
-    message.textContent = "Logging in...";
-
-    try {
-        const response = await fetch(
-            "https://onlinequizsystem-production-b9e3.up.railway.app/api/login",
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({ email, password })
-            }
-        );
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            throw new Error(data.message || "Login failed.");
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
         }
 
-        localStorage.setItem("studentEmail", email);
-        message.textContent = "Login successful!";
-        window.location.href = "dashboard.html";
+        body {
+            min-height: 100vh;
+            background: #ffffff;
+            color: #25143d;
+        }
 
-    } catch (error) {
-        message.textContent =
-            error.message || "Backend connection failed.";
-    }
+        header {
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 {
+            font-size: 24px;
+            color: #35105e;
+        }
+
+        nav {
+            display: flex;
+            gap: 22px;
+        }
+
+        nav a {
+            color: #492477;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .container {
+            min-height: 78vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 18px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            padding: 38px 32px;
+            border: 1px solid #eee7f7;
+            border-radius: 22px;
+            background: white;
+            box-shadow: 0 15px 45px rgba(55, 20, 90, 0.12);
+        }
+
+        .icon {
+            width: 68px;
+            height: 68px;
+            margin: 0 auto 18px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f0e6ff;
+            font-size: 32px;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #80748e;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        .field {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ded5e9;
+            border-radius: 11px;
+            background: #fcfaff;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #6732a0;
+            box-shadow: 0 0 0 4px rgba(103, 50, 160, 0.1);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #35105e, #6932a0);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            opacity: 0.7;
+            cursor: wait;
+        }
+
+        #message {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 23px;
+            color: #80748e;
+            font-size: 14px;
+        }
+
+        .register-link a {
+            color: #6932a0;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 18px;
+            color: #91859f;
+            font-size: 13px;
+        }
+
+        @media (max-width: 480px) {
+            header {
+                justify-content: center;
+            }
+
+            .login-card {
+                padding: 30px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🎓 Online Quiz System</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="register.html">Register</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="login-card">
+
+            <div class="icon">🔐</div>
+
+            <h2>Welcome Back!</h2>
+            <p class="subtitle">Login to continue your learning journey.</p>
+
+            <form id="loginForm">
+                <div class="field">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email"
+                           placeholder="Enter your email" required>
+                </div>
+
+                <div class="field">
+                    <label for="password">Password</label>
+                    <input type="password" id="password"
+                           placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit" class="btn" id="loginBtn">
+                    Login →
+                </button>
+            </form>
+
+            <p id="message" role="status" aria-live="polite"></p>
+
+            <p class="register-link">
+                Don't have an account?
+                <a href="register.html">Create Account</a>
+            </p>
+
+        </section>
+    </main>
+
+    <footer>Learn • Practice • Improve • Succeed</footer>
+
+    <script>
+        const form = document.getElementById("loginForm");
+        const message = document.getElementById("message");
+        const button = document.getElementById("loginBtn");
+
+        form.addEventListener("submit", async function(e) {
+            e.preventDefault();
+
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+
+            message.style.color = "#80748e";
+            message.textContent = "Logging in...";
+            button.disabled = true;
+            button.textContent = "Please wait...";
+
+            try {
+                const response = await 
+                    fetch("http://localhost:8080/api/login", {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+        email: email,
+        password: password
+    })
 });
-</script>
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        data.message || "Invalid email or password."
+                    );
+                }
+
+                localStorage.setItem("studentEmail", email);
+                window.location.href = "dashboard.html";
+
+            } catch (error) {
+                console.error("Login error:", error);
+                message.style.color = "#d93650";
+                message.textContent =
+                    error.message === "Failed to fetch"
+                    ? "Backend connection failed. Check the server."
+                    : error.message;
+            } finally {
+                button.disabled = false;
+                button.textContent = "Login →";
+            }
+        });
+    </script>
 
 </body>
 </html>
