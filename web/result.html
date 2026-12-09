@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Result</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #241044, #6941a5, #b18be8);
+    padding: 20px;
+}
+
+.result-card {
+    width: 100%;
+    max-width: 480px;
+    background: rgba(255,255,255,0.95);
+    border-radius: 25px;
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.25);
+}
+
+.trophy {
+    font-size: 55px;
+    margin-bottom: 12px;
+}
+
+h1 {
+    color: #39205d;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+.score-circle {
+    width: 155px;
+    height: 155px;
+    border-radius: 50%;
+    margin: 20px auto;
+    background: linear-gradient(135deg, #7546bd, #b18be8);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    box-shadow: 0 8px 20px rgba(117,70,189,0.3);
+}
+
+.score-circle h2 {
+    font-size: 38px;
+}
+
+.score-circle p {
+    font-size: 14px;
+}
+
+.stats {
+    display: flex;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.stat-box {
+    flex: 1;
+    background: #f2ecfb;
+    padding: 18px 8px;
+    border-radius: 15px;
+}
+
+.stat-box h3 {
+    color: #60369b;
+    font-size: 23px;
+    margin-bottom: 6px;
+}
+
+.stat-box p {
+    color: #777;
+    font-size: 13px;
+}
+
+.success {
+    color: #26945c;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.retry {
+    background: linear-gradient(135deg, #60369b, #9a68d5);
+    color: white;
+}
+
+.home {
+    background: #eee7f8;
+    color: #60369b;
+}
+
+button:hover {
+    opacity: 0.88;
+}
+</style>
+</head>
+
+<body>
+
+<div class="result-card">
+
+    <div class="trophy">🏆</div>
+
+    <h1>Quiz Completed!</h1>
+    <p class="subtitle">Great effort! Here is your result.</p>
+
+    <div class="score-circle">
+        <h2 id="percentage">0%</h2>
+        <p>Your Score</p>
+    </div>
+
+    <div class="stats">
+        <div class="stat-box">
+            <h3 id="total">0</h3>
+            <p>Total Questions</p>
+        </div>
+
+        <div class="stat-box">
+            <h3 id="score">0</h3>
+            <p>Correct Answers</p>
+        </div>
+    </div>
+
+    <p class="success">✓ Result saved successfully!</p>
+
+    <div class="buttons">
+        <button class="retry" onclick="location.href='quiz.html'">
+            Try Again
+        </button>
+
+        <button class="home" onclick="location.href='index.html'">
+            Home
+        </button>
+    </div>
+
+</div>
+
+<script>
+const total = Number(localStorage.getItem("quizTotal")) || 10;
+const score = Number(localStorage.getItem("quizScore")) || 0;
+const percentage = Number(localStorage.getItem("quizPercentage")) || 0;
+
+document.getElementById("total").textContent = total;
+document.getElementById("score").textContent = score;
+document.getElementById("percentage").textContent =
+    percentage.toFixed(2) + "%";
+</script>
+
+</body>
+</html>
