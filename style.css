@@ -470,10 +470,6 @@ nav a:hover {
     color: #ffd166;
     background: #4b2670;
     border-radius: 7px;
-}/* Full Dashboard White Background */
-body {
-    background: #ffffff !important;
-    color: #333333;
 }
 
 /* Dark Purple Header */
@@ -744,4 +740,8 @@ button:focus {
     margin: 10px auto !important;
     display: block !important;
 }
-
+/* Final Dark Purple Quiz Background */
+body {
+    background: linear-gradient(135deg, #170024, #2b0750, #401078) !important;
+    min-height: 100vh;
+}

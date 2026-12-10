@@ -7,9 +7,9 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #a18cd1, #6a3fa0);
+    background: linear-gradient(135deg, #160b2e, #241044, #35165c);
     min-height: 100vh;
-    color: #333;
+    color: #fff;
 }
 
 header {

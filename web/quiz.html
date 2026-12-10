@@ -2,212 +2,231 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Java Quiz | Online Quiz System</title>
-    <link rel="stylesheet" href="style.css?v=2">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Java Quiz | Online Quiz System</title>
 
+<style>
+* { box-sizing: border-box; }
 
-    <style>
-        * { box-sizing: border-box; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at top left, #9b7bc2, #76569f, #594078);
+    color: #f7f2ff;
+    font-family: Arial, sans-serif;
+}
 
-        body {
-            background: #f4f6fb;
-        }
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 6%;
+    background: rgba(67,45,91,.85);
+}
 
-        .quiz-container {
-            max-width: 760px;
-            margin: 35px auto;
-            padding: 28px;
-        }
+header h2 { margin: 0; color: white; }
 
-        .quiz-heading {
-            text-align: center;
-            margin-bottom: 22px;
-        }
+header nav { display: flex; gap: 20px; }
 
-        .quiz-heading p {
-            color: #687386;
-        }
+header nav a {
+    color: #e7d9ff;
+    text-decoration: none;
+    font-weight: bold;
+}
 
-        .timer-box {
-            position: sticky;
-            top: 8px;
-            z-index: 5;
-            background: #1d3557;
-            color: white;
-            padding: 13px;
-            text-align: center;
-            border-radius: 12px;
-            font-size: 19px;
-            font-weight: bold;
-            margin: 18px 0;
-        }
+.quiz-container {
+    width: min(820px, 94%);
+    margin: 35px auto;
+    padding: 20px;
+}
 
-        .timer-warning {
-            background: #b42318;
-        }
+.quiz-heading {
+    text-align: center;
+    margin-bottom: 22px;
+}
 
-        .progress-area {
-            margin: 20px 0;
-        }
+.quiz-heading h1 {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
 
-        .progress-text {
-            display: flex;
-            justify-content: space-between;
-            gap: 10px;
-            color: #526078;
-            font-weight: 600;
-        }
+.timer-box {
+    width: fit-content;
+    min-width: 190px;
+    margin: 20px auto;
+    background: #000;
+    color: white;
+    padding: 13px 25px;
+    text-align: center;
+    border-radius: 14px;
+    font-size: 18px;
+    font-weight: bold;
+}
 
-        .progress-track {
-            height: 9px;
-            background: #e3e8f1;
-            border-radius: 20px;
-            overflow: hidden;
-            margin-top: 9px;
-        }
+.timer-warning {
+    background: #000;
+    color: white;
+    animation: pulse .8s infinite alternate;
+}
 
-        .progress-fill {
-            height: 100%;
-            width: 0;
-            background: #6c63ff;
-            border-radius: 20px;
-            transition: width .25s ease;
-        }
+@keyframes pulse {
+    to { transform: scale(1.035); }
+}
 
-        .question-card {
-            background: white;
-            border: 1px solid #e6eaf2;
-            border-radius: 18px;
-            padding: 25px;
-            margin-top: 18px;
-            box-shadow: 0 8px 24px rgba(31,45,80,.07);
-        }
+.progress-area { margin: 24px 0; }
 
-        .question-number {
-            color: #6c63ff;
-            font-weight: 700;
-            font-size: 14px;
-        }
+.progress-text {
+    display: flex;
+    justify-content: space-between;
+    color: white;
+    font-weight: bold;
+}
 
-        #questionText {
-            font-size: 21px;
-            line-height: 1.45;
-            margin: 12px 0 22px;
-            color: #202b3c;
-        }
+.progress-track {
+    height: 9px;
+    background: rgba(255,255,255,.2);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 10px;
+}
 
-        .option-label {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 14px 15px;
-            margin: 11px 0;
-            border: 1px solid #dce2ec;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: .2s;
-            background: #fff;
-        }
+.progress-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg,#a78bfa,#e9d5ff);
+    transition: width .25s;
+}
 
-        .option-label:hover {
-            border-color: #8178ff;
-            background: #f8f7ff;
-        }
+.question-card, #resultBox {
+    background: white;
+    color: #241638;
+    border-radius: 22px;
+    padding: 30px;
+    margin-top: 18px;
+    box-shadow: 0 18px 55px rgba(0,0,0,.28);
+}
 
-        .option-label:has(input:checked) {
-            border-color: #6c63ff;
-            background: #f0efff;
-        }
+.question-number {
+    display: inline-block;
+    color: #7544c4;
+    background: #f0e8ff;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 12px;
+}
 
-        .option-label input {
-            accent-color: #6c63ff;
-            width: 17px;
-            height: 17px;
-        }
+#questionText {
+    font-size: 22px;
+    line-height: 1.5;
+    margin: 20px 0;
+}
 
-        .quiz-actions {
-            display: flex;
-            justify-content: flex-end;
-            margin-top: 22px;
-        }
+.option-label {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 15px;
+    margin: 12px 0;
+    border: 1.5px solid #e4d9f3;
+    border-radius: 14px;
+    cursor: pointer;
+    background: white;
+    color: #35234b;
+    font-weight: bold;
+}
 
-        #submitBtn {
-            border: 0;
-            border-radius: 10px;
-            padding: 12px 25px;
-            background: #5148d8;
-            color: white;
-            font-size: 16px;
-            cursor: pointer;
-        }
+.option-label:hover {
+    border-color: #9b72e8;
+    background: #f8f4ff;
+}
 
-        #resultBox {
-            background: white;
-            border-radius: 18px;
-            padding: 28px;
-            margin-top: 25px;
-            text-align: center;
-            box-shadow: 0 8px 24px rgba(31,45,80,.07);
-        }
+.option-label:has(input:checked) {
+    border-color: #8150d4;
+    background: #f0e8ff;
+}
 
-        .result-score {
-            font-size: 28px;
-            font-weight: 800;
-            color: #5148d8;
-            margin: 18px 0;
-        }
+.option-label input {
+    accent-color: #7544c4;
+    width: 18px;
+    height: 18px;
+}
 
-        #saveStatus {
-            color: #526078;
-        }
+.quiz-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 25px;
+}
 
-        @media (max-width: 600px) {
-            .quiz-container {
-                margin: 15px auto;
-                padding: 14px;
-            }
+.quiz-btn {
+    border: 0;
+    border-radius: 12px;
+    padding: 13px 23px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
 
-            .question-card {
-                padding: 18px;
-            }
+#previousBtn {
+    background: #eee7f8;
+    color: #58358d;
+}
 
-            #questionText {
-                font-size: 18px;
-            }
-        }
-    </style>
+#submitBtn {
+    background: linear-gradient(135deg,#8150d4,#5b32a4);
+    color: white;
+}
+
+#resultBox { text-align: center; }
+
+.result-score {
+    font-size: 28px;
+    font-weight: bold;
+    color: #7544c4;
+    margin: 18px 0;
+}
+
+#saveStatus { color: #665477; }
+
+@media(max-width:600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .quiz-container { padding: 10px; }
+
+    .question-card { padding: 20px; }
+
+    .quiz-btn { padding: 12px 15px; }
+}
+</style>
 </head>
 
 <body>
 
 <header>
     <h2>Online Quiz System</h2>
-
     <nav>
         <a href="index.html">Home</a>
-        <a href="login.html"
-           onclick="localStorage.removeItem('studentEmail')">
-            Logout
-        </a>
+        <a href="login.html" onclick="localStorage.removeItem('studentEmail')">Logout</a>
     </nav>
 </header>
 
-<main class="container quiz-container">
+<main class="quiz-container">
 
     <div class="quiz-heading">
         <h1>Java Quiz</h1>
-        <p>Each question has 30 seconds.</p>
+        <p>Select the correct answer for each question.</p>
     </div>
 
     <div class="timer-box" id="timerBox">
         Time Left: <span id="timer">00:30</span>
     </div>
 
-    <div class="progress-area" id="progressArea">
-
+    <div class="progress-area">
         <div class="progress-text">
             <span id="questionCount">Question 1 of 10</span>
             <span id="progressPercent">0% completed</span>
@@ -216,7 +235,6 @@
         <div class="progress-track">
             <div class="progress-fill" id="progressFill"></div>
         </div>
-
     </div>
 
     <section class="question-card" id="questionCard">
@@ -230,7 +248,11 @@
         <div id="optionsContainer"></div>
 
         <div class="quiz-actions">
-            <button type="button" id="submitBtn">
+            <button type="button" id="previousBtn" class="quiz-btn">
+                Previous
+            </button>
+
+            <button type="button" id="submitBtn" class="quiz-btn">
                 Submit Answer
             </button>
         </div>
@@ -238,22 +260,15 @@
     </section>
 
     <section id="resultBox" hidden>
-
         <h2>Quiz Completed!</h2>
-
         <p id="totalQuestions"></p>
-
         <div class="result-score" id="score"></div>
-
         <p id="percentage"></p>
-
         <p id="saveStatus">Saving result...</p>
 
-        <button type="button" class="btn"
-                onclick="location.reload()">
+        <button class="quiz-btn" onclick="location.reload()">
             Try Again
         </button>
-
     </section>
 
 </main>
@@ -263,49 +278,41 @@
 const API_URL = "https://quizbackend-xxw3.onrender.com";
 
 const questions = [
-
     {
         question: "Which keyword is used to inherit a class in Java?",
         options: ["implements", "extends", "inherits", "super"],
         answer: 1
     },
-
     {
         question: "Which method is the starting point of a Java program?",
         options: ["start()", "run()", "main()", "init()"],
         answer: 2
     },
-
     {
         question: "Which keyword creates an object in Java?",
         options: ["new", "class", "void", "this"],
         answer: 0
     },
-
     {
         question: "Which keyword is used to create a subclass in Java?",
         options: ["extends", "import", "package", "static"],
         answer: 0
     },
-
     {
         question: "Which data type stores true or false?",
         options: ["int", "boolean", "char", "float"],
         answer: 1
     },
-
     {
         question: "Which symbol ends a Java statement?",
         options: [":", ",", ";", "."],
         answer: 2
     },
-
     {
         question: "Which keyword is used to define a class in Java?",
         options: ["class", "define", "object", "new"],
         answer: 0
     },
-
     {
         question: "Which method is used to print output in Java?",
         options: [
@@ -316,13 +323,11 @@ const questions = [
         ],
         answer: 1
     },
-
     {
         question: "Which keyword is used to make a variable non-reassignable?",
         options: ["static", "final", "const", "fixed"],
         answer: 1
     },
-
     {
         question: "Which concept allows the same method name with different parameters?",
         options: [
@@ -333,50 +338,39 @@ const questions = [
         ],
         answer: 2
     }
-
 ];
 
-const timerElement = document.getElementById("timer");
-const timerBox = document.getElementById("timerBox");
-
-const questionCard = document.getElementById("questionCard");
-const questionNumber = document.getElementById("questionNumber");
-const questionText = document.getElementById("questionText");
-
-const optionsContainer = document.getElementById("optionsContainer");
-const submitBtn = document.getElementById("submitBtn");
-
-const questionCount = document.getElementById("questionCount");
-const progressPercent = document.getElementById("progressPercent");
-const progressFill = document.getElementById("progressFill");
-
 let currentQuestion = 0;
-let score = 0;
-
+let savedAnswers = Array(questions.length).fill(null);
 let timeLeft = 30;
 let quizFinished = false;
 let timerInterval;
 
-
-// DISPLAY QUESTION
+const timerElement = document.getElementById("timer");
+const timerBox = document.getElementById("timerBox");
+const questionNumber = document.getElementById("questionNumber");
+const questionText = document.getElementById("questionText");
+const optionsContainer = document.getElementById("optionsContainer");
+const submitBtn = document.getElementById("submitBtn");
+const previousBtn = document.getElementById("previousBtn");
+const questionCount = document.getElementById("questionCount");
+const progressPercent = document.getElementById("progressPercent");
+const progressFill = document.getElementById("progressFill");
 
 function showQuestion() {
-
     if (quizFinished) return;
 
-    resetQuestionTimer();
+    resetTimer();
 
     const current = questions[currentQuestion];
 
     questionNumber.textContent =
-        "QUESTION " +
-        String(currentQuestion + 1).padStart(2, "0");
+        "QUESTION " + String(currentQuestion + 1).padStart(2, "0");
 
     questionText.textContent = current.question;
 
     questionCount.textContent =
-        "Question " + (currentQuestion + 1) +
-        " of " + questions.length;
+        "Question " + (currentQuestion + 1) + " of " + questions.length;
 
     const percent = Math.round(
         (currentQuestion / questions.length) * 100
@@ -385,43 +379,38 @@ function showQuestion() {
     progressPercent.textContent = percent + "% completed";
     progressFill.style.width = percent + "%";
 
-    optionsContainer.replaceChildren();
+    optionsContainer.innerHTML = "";
+
+    previousBtn.hidden = currentQuestion === 0;
 
     current.options.forEach((option, index) => {
-
         const label = document.createElement("label");
         label.className = "option-label";
 
         const radio = document.createElement("input");
-
         radio.type = "radio";
         radio.name = "answer";
         radio.value = index;
 
-        const optionText = document.createElement("span");
+        if (savedAnswers[currentQuestion] === index) {
+            radio.checked = true;
+        }
 
-        optionText.textContent =
-            String.fromCharCode(65 + index) + ". " + option;
+        const text = document.createElement("span");
+        text.textContent = String.fromCharCode(65 + index) + ". " + option;
 
         label.appendChild(radio);
-        label.appendChild(optionText);
-
+        label.appendChild(text);
         optionsContainer.appendChild(label);
-
     });
 
     submitBtn.textContent =
         currentQuestion === questions.length - 1
-        ? "Finish Quiz"
+        ? "Submit Quiz"
         : "Submit Answer";
-
 }
 
-
-// SUBMIT ANSWER
-
-submitBtn.addEventListener("click", function () {
-
+submitBtn.addEventListener("click", function() {
     if (quizFinished) return;
 
     const selected = optionsContainer.querySelector(
@@ -433,15 +422,26 @@ submitBtn.addEventListener("click", function () {
         return;
     }
 
-    advanceQuestion();
-
+    savedAnswers[currentQuestion] = Number(selected.value);
+    nextQuestion();
 });
 
+previousBtn.addEventListener("click", function() {
+    if (currentQuestion === 0 || quizFinished) return;
 
-// TIMER
+    const selected = optionsContainer.querySelector(
+        'input[name="answer"]:checked'
+    );
+
+    savedAnswers[currentQuestion] =
+        selected ? Number(selected.value) : null;
+
+    clearInterval(timerInterval);
+    currentQuestion--;
+    showQuestion();
+});
 
 function updateTimer() {
-
     timerElement.textContent =
         "00:" + String(Math.max(0, timeLeft)).padStart(2, "0");
 
@@ -450,167 +450,98 @@ function updateTimer() {
     } else {
         timerBox.classList.remove("timer-warning");
     }
-
 }
 
-
-function resetQuestionTimer() {
-
+function resetTimer() {
     clearInterval(timerInterval);
-
     timeLeft = 30;
-
     updateTimer();
 
-    timerInterval = setInterval(() => {
-
+    timerInterval = setInterval(function() {
         if (quizFinished) {
             clearInterval(timerInterval);
             return;
         }
 
         timeLeft--;
-
         updateTimer();
 
         if (timeLeft <= 0) {
-
             clearInterval(timerInterval);
-
-            // Time संपल्यास पुढचा प्रश्न आपोआप उघडेल.
-            advanceQuestion();
-
+            nextQuestion();
         }
-
     }, 1000);
-
 }
 
-
-// NEXT QUESTION
-
-function advanceQuestion() {
-
+function nextQuestion() {
     if (quizFinished) return;
 
     const selected = optionsContainer.querySelector(
         'input[name="answer"]:checked'
     );
 
-    if (
-        selected &&
-        Number(selected.value) === questions[currentQuestion].answer
-    ) {
-        score++;
-    }
+    savedAnswers[currentQuestion] =
+        selected ? Number(selected.value) : null;
 
     clearInterval(timerInterval);
-
     currentQuestion++;
 
     if (currentQuestion >= questions.length) {
-
         finishQuiz();
-
     } else {
-
         showQuestion();
-
     }
-
 }
 
-
-// FINISH QUIZ AND SAVE RESULT
-
 async function finishQuiz() {
-
     if (quizFinished) return;
 
     quizFinished = true;
-
     clearInterval(timerInterval);
-
-    questionCard.hidden = true;
-    document.getElementById("progressArea").hidden = true;
 
     const total = questions.length;
 
-    const percentage = (score / total) * 100;
+    const finalScore = questions.reduce((sum, question, index) => {
+        return sum + (
+            savedAnswers[index] === question.answer ? 1 : 0
+        );
+    }, 0);
 
-    document.getElementById("totalQuestions").textContent =
-        "Total Questions: " + total;
+    const percentage = Number(
+        ((finalScore / total) * 100).toFixed(2)
+    );
 
-    document.getElementById("score").textContent =
-        "Your Score: " + score + " / " + total;
-
-    document.getElementById("percentage").textContent =
-        "Percentage: " + percentage.toFixed(2) + "%";
-
-    document.getElementById("resultBox").hidden = false;
-
-    const saveStatus = document.getElementById("saveStatus");
+    localStorage.setItem("quizTotal", total);
+    localStorage.setItem("quizScore", finalScore);
+    localStorage.setItem("quizPercentage", percentage);
 
     const email = localStorage.getItem("studentEmail");
 
-    if (!email) {
+    if (email) {
+        try {
+            const response = await fetch(API_URL + "/api/results", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    email: email,
+                    total_questions: total,
+                    score: finalScore,
+                    percentage: percentage
+                })
+            });
 
-        saveStatus.textContent =
-            "Please login again. Student email not found.";
-
-        return;
-
-    }
-
-    saveStatus.textContent = "Saving result...";
-
-    try {
-
-        const response = await fetch(API_URL + "/api/results", {
-
-            method: "POST",
-
-            headers: {
-                "Content-Type": "application/json"
-            },
-
-            body: JSON.stringify({
-
-                email: email,
-                total_questions: total,
-                score: score,
-                percentage: percentage
-
-            })
-
-        });
-
-        const result = await response.json();
-
-        if (!response.ok) {
-
-            throw new Error(
-                result.message || "Error: " + response.status
-            );
-
+            if (!response.ok) {
+                throw new Error("Error: " + response.status);
+            }
+        } catch (error) {
+            console.error("Result Save Error:", error);
         }
-
-        saveStatus.textContent =
-            "Result saved successfully!";
-
-    } catch (error) {
-
-        console.error("Result Save Error:", error);
-
-        saveStatus.textContent =
-            "Result could not be saved: " + error.message;
-
     }
 
+    window.location.href = "result.html";
 }
-
-
-// START QUIZ
 
 showQuestion();
 

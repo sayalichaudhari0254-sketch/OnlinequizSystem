@@ -14,7 +14,6 @@
 }
 
 body {
-    
     min-height: 100vh;
     display: flex;
     justify-content: center;
@@ -24,71 +23,77 @@ body {
     padding: 20px;
 }
 
-
 .result-card {
     width: 100%;
-    max-width: 480px;
-    background: rgba(255,255,255,0.95);
-    border-radius: 25px;
-    padding: 40px 30px;
+    max-width: 450px;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 35px 30px;
     text-align: center;
-    box-shadow: 0 15px 45px rgba(0,0,0,0.25);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
 }
 
 .trophy {
-    font-size: 55px;
+    font-size: 42px;
     margin-bottom: 12px;
 }
 
 h1 {
-    color: #39205d;
-    margin-bottom: 10px;
+    color: #281447;
+    font-size: 28px;
+    margin-bottom: 8px;
 }
 
 .subtitle {
     color: #777;
-    margin-bottom: 25px;
+    font-size: 14px;
 }
 
+/* Your Score Circle */
 .score-circle {
-    width: 155px;
-    height: 155px;
+    width: 165px;
+    height: 165px;
     border-radius: 50%;
-    margin: 20px auto;
-    background: linear-gradient(135deg, #32145c, #4b237d);
+    margin: 28px auto;
+    background: linear-gradient(145deg, #241044, #60369b);
+    border: 6px solid #e5d8f5;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     color: white;
-    box-shadow: 0 8px 20px rgba(50,20,92,0.4);
+    box-shadow: 0 8px 22px rgba(55, 25, 95, 0.25);
 }
 
 .score-circle h2 {
-    font-size: 38px;
+    font-size: 36px;
+    font-weight: bold;
 }
 
 .score-circle p {
     font-size: 14px;
+    margin-top: 5px;
+    color: #e8dcf7;
 }
 
 .stats {
     display: flex;
-    gap: 12px;
+    gap: 15px;
     margin: 25px 0;
 }
 
 .stat-box {
     flex: 1;
-    background: #f2ecfb;
+    background: #f5f1fa;
     padding: 18px 8px;
-    border-radius: 15px;
+    border-radius: 12px;
+    border: 1px solid #e8def3;
 }
 
 .stat-box h3 {
     color: #60369b;
-    font-size: 23px;
-    margin-bottom: 6px;
+    font-size: 25px;
+    margin-bottom: 7px;
 }
 
 .stat-box p {
@@ -104,22 +109,22 @@ h1 {
 
 .buttons {
     display: flex;
-    flex-direction: column;
     gap: 12px;
 }
 
 button {
-    width: 100%;
-    padding: 14px;
+    flex: 1;
+    padding: 13px;
     border: none;
-    border-radius: 12px;
-    font-size: 16px;
+    border-radius: 10px;
+    font-size: 15px;
     font-weight: bold;
     cursor: pointer;
+    transition: 0.3s;
 }
 
 .retry {
-    background: linear-gradient(135deg, #60369b, #9a68d5);
+    background: #60369b;
     color: white;
 }
 
@@ -129,7 +134,14 @@ button {
 }
 
 button:hover {
-    opacity: 0.88;
+    opacity: 0.85;
+    transform: translateY(-2px);
+}
+
+@media(max-width: 400px) {
+    .result-card {
+        padding: 28px 18px;
+    }
 }
 </style>
 </head>
@@ -141,7 +153,7 @@ button:hover {
     <div class="trophy">🏆</div>
 
     <h1>Quiz Completed!</h1>
-    <p class="subtitle">Great effort! Here is your result.</p>
+    <p class="subtitle">Your performance summary</p>
 
     <div class="score-circle">
         <h2 id="percentage">0%</h2>
